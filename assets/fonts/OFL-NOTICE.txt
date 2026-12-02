@@ -1,0 +1,3 @@
+IBM Plex Mono and IBM Plex Sans (latin subset, woff2) are Copyright IBM Corp.
+and licensed under the SIL Open Font License 1.1: https://openfontlicense.org
+Source: https://github.com/IBM/plex
