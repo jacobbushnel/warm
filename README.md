@@ -171,3 +171,16 @@ Sequential by default (flaky boxes drop requests under parallel load); set `PARA
 
 Only test systems you are explicitly authorized to assess. The scope field and warn-but-allow
 guard are conveniences, not a safety control — the responsibility for staying in scope is yours.
+
+## Privacy, hosting and licence
+
+WARM is static HTML/CSS/JS with no dependencies. It runs entirely in the browser and sends nothing
+anywhere: fonts are self-hosted (`assets/fonts/`, IBM Plex under the SIL OFL), there is no analytics,
+and scope, notes and screenshots live only in the browser's localStorage / IndexedDB. Because that
+storage is per-origin, host it on its own (sub)domain, e.g. `warm.crisisknight.com`.
+
+`.htaccess` ships a strict CSP (`default-src 'self'; img-src 'self' data: blob:`), HSTS, nosniff and
+a no-referrer policy for Apache/LiteSpeed hosts such as Hostinger. Upload `index.html`, `assets/` and
+`.htaccess` to the site's web root. Run `./serve.sh` for local use (no headers there).
+
+Licensed under the [MIT License](LICENSE). Built by [CrisisKnight](https://crisisknight.com), and you can [work with me](https://crisisknight.com/contact).

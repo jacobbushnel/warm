@@ -1,0 +1,14 @@
+# Security headers for static hosting on Apache/LiteSpeed (Hostinger).
+# Requires mod_headers (enabled by default on Hostinger shared hosting).
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+</IfModule>
+
+# Don't serve repo-only files if the whole repo is uploaded as the web root.
+RedirectMatch 404 ^/(\.git|scripts|loot|serve\.sh|README\.md)(/|$)
