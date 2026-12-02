@@ -20,7 +20,9 @@
     <div class="top-actions">
       <span class="count" id="count">0 / 0</span>
       <div class="bar"><i id="barfill"></i></div>
-      <button class="ghost" id="export" type="button">Export report</button>
+      <button class="ghost" id="export" type="button">Export .md</button>
+      <button class="ghost" id="export-html" type="button">Export report + shots</button>
+      <button class="ghost" id="export-targets" type="button" title="Download target_urls.txt + target_ips.txt for the recon scripts">Export targets</button>
       <button class="ghost" id="theme" type="button">Theme: system</button>
       <button class="ghost" id="reset" type="button">Reset</button>
     </div>
@@ -30,7 +32,7 @@
 <div class="layout">
   <aside class="scope">
     <h2>Scope &amp; variables</h2>
-    <p class="hint">These fill every command live. Set the Target URL + IP; an authorized-scope list (optional) flags out-of-scope targets without blocking.</p>
+    <p class="hint">These fill every command live. Add all your Target URLs/IPs and click ◉ to focus one — every command templates from the focused target, so a multi-target engagement needs no scope notes elsewhere. The authorized-scope list (optional) flags out-of-scope targets without blocking.</p>
     <div id="scope-fields"></div>
   </aside>
 
@@ -48,7 +50,28 @@
       <p class="lede">A scoped, copy-first assessment workflow. Tick items as you work, keep notes per phase,
         and export a Markdown report. Commands template from the Scope panel — unfilled <code>{variables}</code>
         are highlighted. Hit <b>☆</b> to save any command to Favorites. Nothing runs from this page.</p>
+      <details class="tree board" id="board" open>
+        <summary><h2>Engagement board — flags &amp; evidence</h2><span id="board-tally" class="board-tally"></span></summary>
+        <p class="sub">One row per target from your Scope list. Track local.txt / proof.txt, the vuln class that got each,
+          and whether it's screenshotted. Drives the per-target report export. Add targets in the Scope panel.</p>
+        <div id="board-body"></div>
+      </details>
+
       <div id="phases"></div>
+
+      <div class="tree planner" id="triage-planner">
+        <h2>Where do I start? — surface triage</h2>
+        <p class="sub">Pick what stands out on the target; get the likely chain, the first move, and a jump to the phase. Beats staring at a box deciding what to try.</p>
+        <div class="planner-inputs" id="triage-inputs"></div>
+        <div class="planner-out" id="triage-out"></div>
+      </div>
+
+      <div class="tree planner" id="xss-planner">
+        <h2>XSS → impact — planner</h2>
+        <p class="sub">It fires — now what? Set what you've observed; get the prioritized path and the exact scoped payload to copy. The leap from <code>alert(1)</code> to proof.</p>
+        <div class="planner-inputs" id="xss-inputs"></div>
+        <div class="planner-out" id="xss-out"></div>
+      </div>
 
       <div class="tree">
         <h2>SSRF escalation — decision tree</h2>
@@ -84,9 +107,10 @@
 
     <!-- DORK SEARCH -->
     <section id="tab-dorks" hidden>
-      <p class="lede">Search a curated set of web-app pentest references at once with a <code>site:</code> dork.
-        Type a query, pick which sites to include, and open the search in a new tab. Heavy multi-site dorks can
-        trip captchas — narrow the selection or switch engines if that happens.</p>
+      <p class="lede">Search curated web-app pentest references with a <code>site:</code> dork. Type a query and
+        pick sites. <b>Search selected</b> opens one clean tab per site (<code>site:domain your query</code>) —
+        Google can't reliably apply a term across a combined <code>OR</code>, so WARM runs them separately.
+        Multiple sites open multiple tabs (allow pop-ups), or hit <b>Only</b> on a site for a single tab.</p>
       <div class="panel">
         <div class="dork-controls">
           <input id="dork-q" type="text" class="dork-q" placeholder="e.g. SSRF gopher bypass  (query is optional)">
